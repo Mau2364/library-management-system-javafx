@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="15" alignment="CENTER"
+    stylesheets="@/css/style.css">
+
+    <Label text="DASHBOARD" style="-fx-font-size: 20px;" />
+
+    <Label fx:id="lblLibros"/>
+    <Label fx:id="lblSocios"/>
+    <Label fx:id="lblPrestamos"/>
+
+    <Button text="Ir a Libros" onAction="#irLibros"/>
+    <Button text="Ir a Socios" onAction="#irSocios"/>
+    <Button text="Ir a Préstamos" onAction="#irPrestamos"/>
+
+</VBox>

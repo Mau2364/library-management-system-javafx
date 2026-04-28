@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.fx.controllerfx.SocioController"
+      stylesheets="@/css/style.css">
+
+
+    <Label text="GESTIÓN DE SOCIOS" />
+
+    <TableView fx:id="tablaSocios">
+
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colNombre" text="Nombre"/>
+            <TableColumn fx:id="colEmail" text="Email"/>
+            <TableColumn fx:id="colDireccion" text="Direccion"/>
+            <TableColumn fx:id="colEstado" text="Estado"/>
+        </columns>
+
+    </TableView>
+
+
+    <Button text="Agregar socio" onAction="#abrirFormulario"/>
+    <Button text="Editar socio" onAction="#editarSocio"/>
+    <Button text="Eliminar socio" onAction="#eliminarSocio"/>
+    <Button text="Volver" onAction="#volver"/>
+
+
+</VBox>
+

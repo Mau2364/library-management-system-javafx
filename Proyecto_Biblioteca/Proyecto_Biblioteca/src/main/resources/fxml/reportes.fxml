@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox spacing="10" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.fx.controllerfx.ReportesController"
+      fx:id="root">
+
+    <Label text="DASHBOARD REPORTES" styleClass="title"/>
+
+    <HBox spacing="10">
+
+        <DatePicker fx:id="fechaInicio"/>
+        <DatePicker fx:id="fechaFin"/>
+
+        <Button text="Filtrar" onAction="#filtrar"/>
+        <Button text="Volver" onAction="#volver"/>
+
+    </HBox>
+
+    <HBox spacing="20">
+
+        <BarChart fx:id="chartLibrosMasPrestados" prefWidth="400" prefHeight="300">
+            <xAxis>
+                <CategoryAxis label="Libros"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Cantidad"/>
+            </yAxis>
+        </BarChart>
+
+        <PieChart fx:id="chartDisponibles" prefWidth="400" prefHeight="300"/>
+
+    </HBox>
+
+    <HBox spacing="20">
+
+        <BarChart fx:id="chartPrestamosPorMes" prefWidth="400" prefHeight="300">
+            <xAxis>
+                <CategoryAxis label="Mes"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Cantidad"/>
+            </yAxis>
+        </BarChart>
+
+        <BarChart fx:id="chartSocios" prefWidth="400" prefHeight="300">
+            <xAxis>
+                <CategoryAxis label="Socios"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Cantidad"/>
+            </yAxis>
+        </BarChart>
+
+    </HBox>
+
+</VBox>

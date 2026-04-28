@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.fx.controllerfx.AgregarUsuarioController">
+
+    <Label text="AGREGAR USUARIO"/>
+
+    <TextField fx:id="txtUsuario" promptText="Usuario"/>
+    <TextField fx:id="txtNombre" promptText="Nombre completo"/>
+    <TextField fx:id="txtPassword" promptText="Password"/>
+    <TextField fx:id="txtRol" promptText="Rol"/>
+
+    <Button text="Guardar" onAction="#guardar"/>
+    <Button text="Volver" onAction="#volver"/>
+
+</VBox>

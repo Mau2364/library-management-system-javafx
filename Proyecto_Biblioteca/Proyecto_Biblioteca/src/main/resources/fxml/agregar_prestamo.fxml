@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.fx.controllerfx.AgregarPrestamoController"
+      stylesheets="@/css/style.css">
+
+    <Label text="NUEVO PRÉSTAMO"/>
+
+    <Label fx:id="lblMensaje" style="-fx-text-fill: red;" />
+
+    <ComboBox fx:id="comboSocios" promptText="Seleccione socio"/>
+    <ComboBox fx:id="comboLibros" promptText="Seleccione libro"/>
+
+    <Button text="Guardar préstamo" onAction="#guardar"/>
+    <Button text="Cancelar" onAction="#volver"/>
+
+</VBox>

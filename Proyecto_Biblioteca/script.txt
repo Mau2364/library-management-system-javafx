@@ -1,0 +1,110 @@
+CREATE DATABASE biblioteca;
+
+USE biblioteca;
+-- Tabla usuarios
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    rol ENUM('admin', 'bibliotecario') DEFAULT 'bibliotecario',
+    nombre_completo VARCHAR(100)
+);
+
+-- Tabla socios
+CREATE TABLE socios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    telefono VARCHAR(20),
+    direccion TEXT,
+    fecha_registro DATE DEFAULT (CURRENT_DATE),
+    estado VARCHAR(20) DEFAULT 'Activo'
+);
+
+-- Tabla libros
+CREATE TABLE libros (
+    isbn VARCHAR(20) PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    autor VARCHAR(150) NOT NULL,
+    editorial VARCHAR(100),
+    anio INT,
+    ejemplares INT DEFAULT 1,
+    disponibles INT DEFAULT 1
+);
+
+-- Tabla préstamos
+CREATE TABLE prestamos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    socio_id INT NOT NULL,
+    libro_isbn VARCHAR(20) NOT NULL,
+    usuario_registro_id INT,
+    fecha_prestamo DATE DEFAULT (CURRENT_DATE),
+    fecha_limite DATE,
+    fecha_devolucion DATE NULL,
+    
+    -- AQUÍ ESTÁN LAS RELACIONES (FOREIGN KEYS)
+    CONSTRAINT fk_prestamo_socio 
+        FOREIGN KEY (socio_id) 
+        REFERENCES socios(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    
+    CONSTRAINT fk_prestamo_libro 
+        FOREIGN KEY (libro_isbn) 
+        REFERENCES libros(isbn)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+    
+    CONSTRAINT fk_prestamo_usuario 
+        FOREIGN KEY (usuario_registro_id) 
+        REFERENCES usuarios(id)
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
+);
+INSERT INTO libros (isbn, titulo, autor, editorial, anio, ejemplares, disponibles) VALUES
+("9780439708180", "Harry Potter y la piedra filosofal", "J.K. Rowling", "Bloomsbury", 1997, 5, 5),
+("9780439064873", "Harry Potter y la camara secreta", "J.K. Rowling", "Bloomsbury", 1998, 5, 5),
+("9780307476463", "El codigo Da Vinci", "Dan Brown", "Doubleday", 2003, 4, 4),
+("9780451524935", "1984", "George Orwell", "Secker & Warburg", 1949, 6, 6),
+("9780141439518", "Orgullo y prejuicio", "Jane Austen", "T. Egerton", 1813, 3, 3),
+("9780061120084", "Matar a un ruiseñor", "Harper Lee", "J.B. Lippincott & Co.", 1960, 4, 4),
+("9780743273565", "El gran Gatsby", "F. Scott Fitzgerald", "Scribner", 1925, 3, 3),
+("9780307346605", "La carretera", "Cormac McCarthy", "Alfred A. Knopf", 2006, 2, 2),
+("9780553380163", "Juego de tronos", "George R.R. Martin", "Bantam Books", 1996, 5, 5),
+("9788497592208", "Don Quijote de la Mancha", "Miguel de Cervantes", "Francisco de Robles", 1605, 2, 2);
+-- ÍNDICES para mejorar búsquedas
+CREATE INDEX idx_prestamo_fechas ON prestamos(fecha_prestamo, fecha_limite);
+CREATE INDEX idx_socio_email ON socios(email);
+CREATE INDEX idx_libro_titulo ON libros(titulo);
+
+-- Insertar un usuario administrador
+INSERT INTO usuarios (usuario, password, rol, nombre_completo) 
+VALUES ('admin', 'admin123', 'admin', 'Administrador del Sistema');
+
+-- Insertar un bibliotecario
+INSERT INTO usuarios (usuario, password, rol, nombre_completo) 
+VALUES ('bibliotecario1', 'biblio2024', 'bibliotecario', 'Carlos López');
+
+-- Insertar otro bibliotecario
+INSERT INTO usuarios (usuario, password, rol, nombre_completo) 
+VALUES ('juan.perez', 'juan123', 'bibliotecario', 'Juan Pérez');
+
+-- Insertar un tercer bibliotecario
+INSERT INTO usuarios (usuario, password, rol, nombre_completo) 
+VALUES ('maria.garcia', 'maria2024', 'bibliotecario', 'María García');
+
+INSERT INTO libros (isbn, titulo, autor, editorial, anio, ejemplares, disponibles) VALUES
+('9780747532699', 'Harry Potter y la piedra filosofal', 'J.K. Rowling', 'Bloomsbury', 1997, 10, 10),
+('9780747538493', 'Harry Potter y la cámara secreta', 'J.K. Rowling', 'Bloomsbury', 1998, 10, 10),
+('9780747542155', 'Harry Potter y el prisionero de Azkaban', 'J.K. Rowling', 'Bloomsbury', 1999, 10, 10),
+('9780747546245', 'Harry Potter y el cáliz de fuego', 'J.K. Rowling', 'Bloomsbury', 2000, 10, 10),
+('9780747551003', 'Harry Potter y la Orden del Fénix', 'J.K. Rowling', 'Bloomsbury', 2003, 10, 10),
+('9780747581086', 'Harry Potter y el misterio del príncipe', 'J.K. Rowling', 'Bloomsbury', 2005, 10, 10),
+('9780747591054', 'Harry Potter y las reliquias de la muerte', 'J.K. Rowling', 'Bloomsbury', 2007, 10, 10),
+
+('9781338132311', 'Animales fantásticos y dónde encontrarlos', 'J.K. Rowling', 'Scholastic', 2001, 5, 5),
+('9781338216790', 'Animales fantásticos: Los crímenes de Grindelwald', 'J.K. Rowling', 'Scholastic', 2018, 5, 5),
+
+('9781408880715', 'Quidditch a través de los tiempos', 'J.K. Rowling', 'Bloomsbury', 2001, 5, 5),
+('9781408880722', 'Los cuentos de Beedle el Bardo', 'J.K. Rowling', 'Bloomsbury', 2008, 5, 5);
+

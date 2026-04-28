@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.fx.controllerfx.MenuController"
+            stylesheets="@/css/style.css"
+            fx:id="root">
+
+    <VBox spacing="15" alignment="CENTER"
+          AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+
+        <Label text="SISTEMA BIBLIOTECA" styleClass="title"/>
+
+
+        <Label text="Bienvenido" styleClass="subtitle"/>
+        <Label fx:id="lblUsuario" styleClass="user-name"/>
+        <Label fx:id="lblRol" styleClass="subtitle"/>
+
+
+        <Button text="Libros" onAction="#abrirLibros" styleClass="menu-button"/>
+        <Button text="Socios" onAction="#abrirSocios" styleClass="menu-button"/>
+        <Button text="Préstamos" onAction="#abrirPrestamos" styleClass="menu-button"/>
+
+
+        <Button fx:id="btnUsuarios" text="Usuarios" onAction="#abrirUsuarios" styleClass="menu-button"/>
+        <Button fx:id="btnReportes" text="Reportes" onAction="#abrirReportes" styleClass="menu-button"/>
+
+
+        <Button text="Cerrar sesión" onAction="#cerrarSesion" styleClass="danger-button"/>
+
+    </VBox>
+</AnchorPane>

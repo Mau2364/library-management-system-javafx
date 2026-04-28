@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" alignment="CENTER"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.fx.controllerfx.LibrosController"
+      stylesheets="@/css/style.css">
+
+
+    <Label text="GESTIÓN DE LIBROS" styleClass="title" />
+
+    <TableView fx:id="tablaLibros" VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="colIsbn" text="ISBN" />
+            <TableColumn fx:id="colTitulo" text="Título" />
+            <TableColumn fx:id="colAutor" text="Autor" />
+            <TableColumn fx:id="colEjemplares" text="Ejemplares" />
+            <TableColumn fx:id="colDisponibles" text="Disponibles" />
+        </columns>
+
+    </TableView>
+
+    <Button text="Agregar libro" onAction="#abrirFormulario"/>
+    <Button text="Editar libro" onAction="#editarLibro"/>
+    <Button text="Eliminar libro" onAction="#eliminarLibro"/>
+
+    <Button text="Volver" onAction="#volver"/>
+
+</VBox>

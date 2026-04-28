@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import java.lang.String?>
+
+<AnchorPane
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.fx.controllerfx.LoginController"
+            stylesheets="@/css/style.css">
+
+
+    <VBox spacing="15" alignment="CENTER"
+          maxWidth="300"
+          styleClass="card"
+          AnchorPane.topAnchor="0"
+          AnchorPane.bottomAnchor="0"
+          AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0">
+
+        <Label text="SISTEMA BIBLIOTECA" styleClass="title"/>
+
+        <TextField fx:id="txtUsuario" promptText="Usuario"/>
+        <PasswordField fx:id="txtPassword" promptText="Contraseña"/>
+
+        <Button text="Iniciar sesión" onAction="#login"/>
+        <Button text="Registrarse" onAction="#irRegistro"/>
+
+        <Label fx:id="lblMensaje"/>
+
+    </VBox>
+
+</AnchorPane>
