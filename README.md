@@ -61,7 +61,7 @@ src/
 ### 1. Clonar repositorio
 
 
-git clone https://github.com/tu-usuario/tu-repositorio.git
+git clone https://github.com/Mau2364/library-management-system-javafx
 
 
 ### 2. Configurar base de datos
